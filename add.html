@@ -510,13 +510,9 @@ function handleSave(goJobCard) {
   showToast("Vehicle saved successfully");
 
   setTimeout(() => {
-    if (goJobCard) {
-      alert("Navigating to Job Card for vehicle " + id);
-      window.location.href = `http://127.0.0.1:5500/app/management/vehicle/jobcard/${id}.html`;
-    } else {
-      window.location.href = "http://127.0.0.1:5500/app/managementmanagement/vehicle/table.html";
-    }
-  }, 1200);
+  window.location.href = `hey.html?id=${id}`;
+}, 1200);
+
 }
 
 function validate() {

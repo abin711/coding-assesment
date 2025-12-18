@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Vehicle Saved | Vehicle Management</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<style>
+* {
+  box-sizing: border-box;
+  font-family: Helvetica, Arial, sans-serif;
+}
+
+body {
+  margin: 0;
+  background: #f1f3f7;
+}
+
+header {
+  background: #ffffff;
+  padding: 14px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+header h1 {
+  font-size: 16px;
+  margin: 0;
+}
+
+.container {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+.card {
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 25px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.15);
+}
+
+.success {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.success h2 {
+  color: #2b14c6;
+  margin-bottom: 8px;
+}
+
+.success p {
+  color: #555;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px 20px;
+}
+
+.field {
+  background: #f6f7ff;
+  padding: 12px;
+  border-radius: 6px;
+}
+
+.field label {
+  font-size: 12px;
+  color: #666;
+  display: block;
+}
+
+.field span {
+  font-weight: bold;
+  font-size: 14px;
+  color: #222;
+}
+
+.buttons {
+  margin-top: 30px;
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+button {
+  padding: 12px 26px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  min-width: 160px;
+}
+
+.btn-list {
+  background: #ffffff;
+  border: 1px solid #ccc;
+}
+
+.btn-job {
+  background: #2b14c6;
+  color: #fff;
+}
+
+@media (max-width: 768px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>VEHICLE MANAGEMENT</h1>
+  <div>
+    <strong>Administrator</strong>
+  </div>
+</header>
+
+<div class="container">
+  <div class="card">
+
+    <div class="success">
+      <h2>✅ Vehicle Saved Successfully</h2>
+      <p>The vehicle information has been stored.</p>
+    </div>
+
+    <div class="grid" id="vehicleDetails"></div>
+
+    <div class="buttons">
+      <button class="btn-list" onclick="goToList()">Back to Vehicle List</button>
+      <button class="btn-job" onclick="goToJobCard()">Create Job Card</button>
+    </div>
+
+  </div>
+</div>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+const vehicleId = params.get("id");
+
+const list = JSON.parse(localStorage.getItem("vehicleAccounts") || "[]");
+const vehicle = list.find(v => v.id === vehicleId);
+
+const container = document.getElementById("vehicleDetails");
+
+if (!vehicle) {
+  container.innerHTML = "<p>Vehicle not found.</p>";
+} else {
+  const fields = {
+    "Plate No": vehicle.plateNo,
+    "VIN": vehicle.vin || "-",
+    "Brand": vehicle.brand,
+    "Model": vehicle.model,
+    "Owner Name": vehicle.ownerFirstName + " " + vehicle.ownerLastName,
+    "Primary Contact": vehicle.primaryContact,
+    "WhatsApp": vehicle.whatsappContact || "-",
+    "Email": vehicle.email,
+    "Company Fleet": vehicle.companyFleet || "-",
+    "Model Year": vehicle.additionalFields.modelYear || "-",
+    "Engine Capacity": vehicle.additionalFields.engineCapacity || "-",
+    "Color": vehicle.additionalFields.color || "-",
+    "Insurance": vehicle.additionalFields.insurance || "-",
+    "Claim No": vehicle.additionalFields.claimNo || "-"
+  };
+
+  Object.entries(fields).forEach(([label, value]) => {
+    const div = document.createElement("div");
+    div.className = "field";
+    div.innerHTML = `<label>${label}</label><span>${value}</span>`;
+    container.appendChild(div);
+  });
+}
+
+function goToList() {
+  window.location.href = "http://127.0.0.1:5500/app/managementmanagement/vehicle/table.html";
+}
+
+function goToJobCard() {
+  window.location.href = `http://127.0.0.1:5500/app/management/vehicle/jobcard/${vehicleId}.html`;
+}
+</script>
+
+</body>
+</html>
